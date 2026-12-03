@@ -1,0 +1,457 @@
+:root {
+    --bg-color: #090d16;
+    --card-bg: #111827;
+    --text-color: #f0f6fc;
+    --primary: #ef4444;
+    --header-bg: #030712;
+    --border-color: #1e293b;
+}
+
+/*pou light mode*/
+body.light-mode{
+    background-color: #f1f5f9;
+    --card-bg: #ffffff;
+    --text-color: #0f172a;
+    --primary: #dc2626;
+    --hearder-bg: #0f172a;
+    --border-color: #e2e8f0;
+}
+
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, apple-system, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body{
+    background-color: var(--bg-color);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+/* pati hearder */
+header{
+    background-color: var(header-bg);
+    color: #ffffff;
+    padding: 14p 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.logo-text{
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo-text span{
+    color: var(--primary);
+    font-weight: 400;
+}
+
+.logo-container img{
+    height: 50px;
+    width: 50px;
+    border-radius: 50%;
+    object-fit: cover; 
+    border: 2px solid white;
+    gap: 20
+
+}
+
+nav{
+    display: flex;
+    gap: 14px;
+}
+
+nav a{
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+}
+
+nav a :hover{
+    color: var(primary);
+}
+
+.controls{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#themeBtn{
+    background: transparent;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #fff;
+}
+
+button{
+    background-color: var(primary);
+    color: #ffffff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button :hover{
+    background-color: #b91c1c;
+}
+
+.lang-box{
+    position: relative;
+}
+
+.lang-list{
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 40px;
+    background-color: var(card-bg);
+    border: 1px solid var(border-color);
+    border-radius: 8px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    z-index: 1100;
+}
+
+.lang-list.show{
+    display: block;
+}
+
+.lang-list div{
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 1.9rem;
+}
+
+.lang-list div :hover{
+    background-color: var(primary);
+    color: white;
+}
+.hamburger{
+    display: none;
+    color: #ffffff;
+    font-size: 1.4rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 8px;
+}
+
+/* hero section*/
+.hero{
+    background: linear-gradient(135deg, rgba 3 7 18 0.95), rgba(17, 24, 39, 0.85);
+    color: #ffffff;
+    text-align: center;
+    padding: 100px 20px;
+    border-bottom: 4px solid var(primary);
+}
+
+.hero h1{
+    font-size: 2.8rem;
+    max-width: 700px;
+    margin: 0 auto 10px;
+    line-height: 1.2;
+}
+
+.hero p{
+    color: #cbd5e1;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.search-container{
+    margin-top: 30px;
+}
+
+#searchInput{
+    width: 100%;
+    max-width: 400px;
+    padding: 12px 20px;
+    border-radius: 25px;
+    border: none;
+    background-color: #1f2937;
+    color: white;
+    font-size: 0.95rem;
+}
+
+#searchInput :focus{
+    outline: 1px solid var(primary);
+}
+
+/* pati sections*/
+.section{
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 5%;
+}
+
+.section h2{
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 40px;
+    color: var(primary);
+    position: relative;
+    display: inline-block;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.section h2 ::after{
+    content: "";
+    display: block;
+    width: 50px;
+    height: 4px;
+    background-color: var(primary);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+/* GRIDS*/
+.grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* pati card*/
+.card{
+    background-color: var(card-bg);
+    border: 1px solid var(border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card :hover{
+    transform: translateX(-5px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+.card img{
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* seksyon pwogram yo*/
+.program-card .card-content{
+    padding: 20px;
+}
+
+.program-card h3{
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+.program-card p{
+    font-size: 0.95rem;
+    color: #94a3b8;
+}
+
+/* seksyon antrenè yo*/
+.trainer-grid{
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.trainer-card{
+    text-align: center;
+    padding-bottom: 20px;
+}
+
+.trainer-card img{
+    height: 250px;
+    border-radius: 50%;
+    width: 150px;
+    height: 150px ;
+    object-fit: cover;
+    margin-top: 20px;
+    border: 4px solid var(border-color);
+}
+
+.trainer-info{
+    padding: 15px;
+}
+
+.trainer-info h3{
+    font-size: 1.1rem;
+    margin-top: 10px;
+}
+
+.trainer-info p{
+    font-size: 0.9rem;
+    color: var(primary);
+    font-weight: 600;
+}
+
+/*registration*/
+.registration-content{
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    background-color: var(card-bg);
+    border-radius: 12px;
+    padding: 30px;
+    border: 1px solid var(border-color);
+}
+
+.reg-img{
+    width: 50%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+form{
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+form input, form select{
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid var(border-color);
+    color: var(text-color);
+}
+
+form input :focus, form select :focus{
+    outline: none;
+    border-color: var(primary);
+}
+
+#formMessage{
+    text-align: center;
+    margin-top: 20px;
+    font-weight: 700;
+    color: #4ade80;
+}
+
+/*FOOTER*/
+footer{
+    background-color: var(header-bg);
+    color: #cbd5e1;
+    border-top: 2px solid var(border-color);
+    margin-top: 40px;
+}
+
+.footer-container{
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 50px 5% 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+}
+
+.footer-col h4{
+    color: #ffffff;
+    font-size: 1.05rem;
+    margin-bottom: 14px;
+    position: relative;
+}
+
+.footer-col h4 ::after{
+    content: "";
+    display: block;
+    width: 35px;
+    height: 3px;
+    background-color: var(primary);
+    margin-top: 6px;
+    border-radius: 2px;
+}
+
+.footer-col p{
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    color: #94a3b8;
+}
+
+.footer-col ul{
+    list-style: none;
+}
+
+.footer-col ul li{
+    margin-bottom: 8px;
+}
+
+.footer-col ul li a{
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 0.92rem;
+    transition: color 0.2s;
+}
+
+.footer-col ul li a :hover{
+    color: var(primary);
+}
+
+.footer-bottom{
+    text-align: center;
+    padding: 18px 5%;
+    border-top: 1px solid var(border-color);
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+/* Responsivite*/
+@media (max-width: 768px){
+    .hamburger{
+        display: block;
+    }
+
+    nav{
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background-color: var(header-bg);
+        padding: 20px;
+        text-align: center;
+    }
+
+    nav.active{
+        display: flex;
+    }
+
+    .hero{
+        padding: 80px 20px;
+    }
+
+    .hero h1{
+        font-size: 2rem;
+    }
+
+    .registration-content{
+        flex-direction: column;
+    }
+    .reg-img, form{
+        width: 100%;
+    }
+
+    .reg-img{
+        height: 200px;
+        margin-bottom: 20px;
+    }
+
+}

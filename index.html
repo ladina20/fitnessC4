@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX Fitness Club</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- pati header -->
+    <header>
+        <div class="logo-contenaire">
+            <img src="" alt="" >
+            <div class="logo-text">APEX<span>Fitness</span></div>
+        </div>
+
+        <nav id="navMenu">
+            <a href="#pwogram" id="nav-prog">pwogram</a>
+            <a href="#antrene" id="nav-coach">Antrenè</a>
+            <a href="#enskripsyon" id="nav-reg">Enskripsyon</a>
+        </nav>
+
+        <div class="controls">
+            <button id="themeBtn" onclick="toggleTheme()">&#127769;</button>
+            <div class="lang-box">
+                <button id="langBtn" onclick="toggleLangMenu()">&#127760;</button>
+                <div class="lang-list" id="langList">
+                    <div onclick="changeLang('kr')">kreyòl</div>
+                    <div onclick="changeLang('fr')">francais</div>
+                    <div onclick="changeLang('en')">english</div>
+                </div>
+            </div>
+            <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!--Seksyon hero-->
+    <section  class="hero">
+        <h1 id="hero-title">Transfòme kò ou, Ranfòse lespri ou.</h1>
+        <p id="hero-sub">Pi bon klèb jimnastik pou atenn objektif ou.</p>
+        <div class="search-container">
+            <input type="text" id="searchInput" onkeyup="searchContent()" placeholder="Chache yon pwogram oswa antrenè...">
+        </div>
+    </section>
+
+    <!-- Seksyon pwogram yo-->
+     <section id="pwogram" class="section program-section">
+        <h2 id="title-program">Pwogram nou yo</h2>
+        <div class="grid program-grid">
+
+            <!--kat1 : kadyo-->
+            <div class="card searchable program-card ">
+                <img src="imaj.webp" alt="kadyo" >
+                <div class="card-content">
+                    <h3 id="p1-title">Kadyo ak andirans</h3>
+                    <p id="p1-desc">amelyore souf ou epi brile grès avec machin nou yo.</p>
+                </div>
+            </div>
+
+            <!--kat2 : Miskilasyon-->
+            <div class="card searchable program-card">
+                <img src="miski1.jpg" alt="Miskilasyon">
+                <div class="card-content">
+                    <h3 id="p2-title">Miskilasyon</h3>
+                    <p id="p2-desc">Devlope misk ou yo gras pwa lib ak gid yo.</p>
+                </div>
+            </div>
+            <!--Kat3 : Yoga-->
+            <div class="card searchable program-card">
+                <img src="yoga.jpg" alt="Yoga">
+                <div class="card-content">
+                    <h3 id="p3-title">Yoga ak Fleksibilite</h3>
+                    <p id="p3-desc">Jwenn ekilib ant kòw ak lespriw gras ak kou yoga gide.</p>
+                </div>
+            </div>
+        </div>
+     </section>
+
+     <!--Seksyon Antrenè yo-->
+     <section id="antrene" class="section trainer-section">
+        <h2 id="title-coach">Antrenè nou yo.</h2>
+        <div class="grid trainer-grid">
+            <!--Antrenè1: Marc-->
+            <div class="card searchable trainer-card">
+                <img src="miski2.jpg" alt="Coach Marc">
+                <div class="trainer-info">
+                    <h3>Coach Marc</h3>
+                    <p id="c1-role">Espesyalis  nan Miskilasyon ak fòs</p>
+                </div>
+            </div>
+
+            <!--Antrenè2 : Dina-->
+            <div class="card searchable trainer-card">
+                <img src="C dina.jpg" alt="Coach Dina">
+                <div class="trainer-info">
+                    <h3>Coach Sarah</h3>
+                    <p id="c2-role">Ekspè nan kadyo</p>
+                </div>
+            </div>
+
+            <!--Antrenè3 : David-->
+            <div class="card searchable trainer-card">
+                <img src="salle.jpg" alt="Coach David">
+                <div class="trainer-info">
+                    <h3>Coach David</h3>
+                    <p id="c3-role">Mèt reyabilite fizik</p>
+                </div>
+            </div>
+        </div>
+     </section>
+
+     <!--Seksyon enskripsyon-->
+     <section id="enskripsyon" class="section registration-section">
+        <h2 id="title-reg">Enskri kounye a</h2>
+        <div class="registration-content">
+            <img src="ares-gym.jpg" alt="Enskripsyon" class="reg-img">
+
+            <form id="regForm" onsubmit="submitForm(event)">
+                <input type="text" id="fullName" placeholder="Non konplè ou" required>
+                <input type="email" id="email" placeholder="Imèl ou" required>
+                <select id="programSelect">
+                    <option value="Kadyo" id="opt1">Kadyo & Andirans</option>
+                    <option value="Miskilasyon" id="opt2">Miskilasyon</option>
+                    <option value="Yoga" id="opt3">Yoga & Fleksibilite</option>
+                </select>
+                <button type="submit" id="btn-submit">Voye Enskripsyon an ale</button>
+            </form>
+        </div>
+        <p id="formMessage"></p>
+     </section>
+<!--pati footer-->
+
+     <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <div class="logo-text">APEX <span>FITNESS</span></div>
+                <p data-i18n="footerDesc">Espas modèn pou transfòme kò ou ranfòse lespri ou.</p>
+            </div>
+
+            <!--lyen rapid-->
+            <div class="footer-col">
+                <h4 data-i18n="footerLinks">Lyen rapid</h4>
+                <ul>
+                    <li><a href="#pwogram" data-i18n="navProg">Pwogram</a></li>
+                    <li><a href="#antrene" data-i18n="navCoach">Antrenè</a></li>
+                    <li><a href="#enskripsyon" data-i18n="navReg">Enskripsyon</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4 data-i18n="footerContact">Kontak ak lè ouvèti</h4>
+                <p data-i18n="footerHours">lendi - Samdi : 6:00 AM - 7:00 PM</p>
+                <p>Pòtoprens, ayiti</p>
+                <p>Tel: 3471-2292</p>
+                <p>Email : apexfitness@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-i18n="footerCopy">© 2026 APEX Fitness Club. tout dwa rezève</p>
+        </div>
+     </footer>
+
+     <script src="script.js"></script>
+
+</body>
+
+
+</html>
