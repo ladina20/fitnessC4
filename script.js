@@ -66,7 +66,7 @@ function changeLang(lang){
         document.getElementById("p2-title").innerText = "Miskilasyon";
         document.getElementById("p2-desc").innerText = "Devlope misk ou yo gras pwa lib ak gid yo.";
         document.getElementById("p3-title").innerText = "Yoga ak Fleksibilite";
-        document.getElementById("p1-desk").innerText = "Jwenn ekilib ant kòw ak lespriw gras ak kou yoga gide";
+        document.getElementById("p3-desc").innerText = "Jwenn ekilib ant kòw ak lespriw gras ak kou yoga gide";
 
         //seksyon antrene
         document.getElementById("title-coach").innerText = "Antrenè nou yo";
